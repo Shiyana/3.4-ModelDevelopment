@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training Generative AI LLMs | Portfolio Artifact</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #101b33;
+      --panel-2: #162446;
+      --text: #eef4ff;
+      --muted: #b8c6e6;
+      --line: rgba(255,255,255,0.10);
+      --accent: #78a8ff;
+      --accent-2: #7ce2c3;
+      --accent-3: #ffbf69;
+      --accent-4: #d39eff;
+      --danger: #ff7b7b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #08111f 0%, #0d1730 100%);
+      line-height: 1.65;
+    }
+    .container {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 17, 31, 0.85);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 0;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: .95rem;
+    }
+    .hero {
+      padding: 72px 0 44px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at top right, rgba(120,168,255,0.16), transparent 28%),
+        radial-gradient(circle at top left, rgba(124,226,195,0.12), transparent 26%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(120,168,255,0.12);
+      border: 1px solid rgba(120,168,255,0.26);
+      margin-bottom: 18px;
+      font-size: .92rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.08;
+      margin: 0 0 14px;
+    }
+    h2 {
+      font-size: 1.85rem;
+      margin: 0 0 10px;
+    }
+    h3 { margin-top: 0; }
+    .lead, .section-text {
+      color: var(--muted);
+      max-width: 900px;
+    }
+    .hero-card, .card {
+      background: rgba(16, 27, 51, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    }
+    .meta-grid, .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 18px;
+    }
+    .meta-grid { grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .mini {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .mini b { display: block; margin-bottom: 4px; }
+    .mini span { color: var(--muted); font-size: .94rem; }
+    section { padding: 34px 0; }
+    .step, .resource-card, .model-card, .ref-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+    }
+    .step-number {
+      width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items:center; justify-content:center;
+      background: var(--accent); color: #07111f; font-weight: 800; margin-bottom: 10px;
+    }
+    .icon {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: #07111f;
+      margin-bottom: 10px;
+    }
+    .flow-wrap {
+      background: linear-gradient(180deg, rgba(120,168,255,0.07), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .kpi {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .muted { color: var(--muted); }
+    .quote {
+      border-left: 4px solid var(--accent);
+      padding-left: 14px;
+      color: var(--muted);
+      margin: 12px 0 0;
+    }
+    .ref-card p { margin: 8px 0 0; color: var(--muted); }
+    .button {
+      display: inline-block;
+      background: linear-gradient(135deg, #d8e4ff, #92bbff);
+      color: #07111f;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 14px;
+      margin-top: 8px;
+    }
+    .chart-bar {
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .chart-fill { height: 100%; border-radius: 999px; }
+    footer {
+      padding: 32px 0 56px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      margin-top: 24px;
+    }
+    ul.clean { margin: 10px 0 0 18px; color: var(--muted); }
+    .image-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .image-panel img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+    .caption {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-top: 10px;
+    }
+    @media (max-width: 980px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .meta-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">LLM Training Costs Portfolio</div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#process">Training Process</a>
+        <a href="#resources">Resource Costs</a>
+        <a href="#models">Model Examples</a>
+        <a href="#design">Design Rationale</a>
+        <a href="#references">References</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="overview">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Portfolio Artifact • Generative AI Infrastructure</div>
+        <h1>How Generative AI Large Language Models Are Trained — and What It Costs</h1>
+        <p class="lead">
+          This portfolio artifact explains the end-to-end training process of large language models such as GPT, Claude, Gemini, and LLaMA. It highlights the major stages of training and the resource categories that drive cost: data, compute, energy, and time. The goal is to make a highly technical topic easier to understand through visual explanation and structured comparison.
+        </p>
+        <a class="button" href="#process">Explore the Training Pipeline</a>
+      </div>
+      <aside class="hero-card">
+        <h3>Artifact Snapshot</h3>
+        <p class="muted">Prepared by <b style="color: var(--text);">Shiyana Jayanesan Shylaja</b> to demonstrate visual communication, AI infrastructure understanding, and generative AI portfolio development.</p>
+        <div class="meta-grid">
+          <div class="mini"><b>Focus</b><span>LLM training process and costs</span></div>
+          <div class="mini"><b>Models</b><span>GPT-4, Claude, Gemini, LLaMA</span></div>
+          <div class="mini"><b>Key Categories</b><span>Data, compute, energy, time</span></div>
+          <div class="mini"><b>Audience</b><span>Students, professionals, decision-makers</span></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Why This Matters</h2>
+          <p class="muted">Large language models are powerful, but they are also expensive to build. Their performance depends not only on architecture design, but also on the scale and quality of training data, the compute infrastructure used, the energy consumed during training, and the time required to complete multiple training stages.</p>
+          <p class="quote">Understanding these costs is important for AI development, adoption, investment, sustainability, and responsible deployment.</p>
+        </div>
+        <div class="image-panel">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Data center and digital infrastructure representing large-scale AI training" />
+          <div class="caption">Visual theme: modern AI training depends on large-scale data infrastructure, parallel compute, and energy-intensive data center operations.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="process">
+      <h2>Key Steps in the LLM Training Process</h2>
+      <p class="section-text">Training a large language model is not a single event. It is a multi-stage pipeline that begins with raw data collection and continues through model design, pre-training, alignment, evaluation, and deployment. Each stage introduces its own technical demands and resource costs.</p>
+      <div class="grid-3">
+        <article class="step">
+          <div class="step-number">1</div>
+          <h3>Data Collection</h3>
+          <p class="muted">Massive datasets are gathered from web pages, books, code repositories, research documents, and licensed sources. The goal is to capture diverse language patterns and knowledge domains.</p>
+          <ul class="clean">
+            <li>Web-scale text corpora</li>
+            <li>Books and articles</li>
+            <li>Code and technical content</li>
+          </ul>
+        </article>
+        <article class="step">
+          <div class="step-number">2</div>
+          <h3>Data Cleaning & Tokenization</h3>
+          <p class="muted">Raw text must be filtered, de-duplicated, moderated, and converted into tokens. This step improves data quality and reduces harmful, low-value, or repetitive content.</p>
+          <ul class="clean">
+            <li>Deduplication and filtering</li>
+            <li>Quality control</li>
+            <li>Tokenization for model input</li>
+          </ul>
+        </article>
+        <article class="step">
+          <div class="step-number">3</div>
+          <h3>Architecture Design</h3>
+          <p class="muted">Most modern LLMs are built on transformer architectures. Decisions about parameter count, attention design, context window, and scaling strategy shape both performance and training cost.</p>
+        </article>
+        <article class="step">
+          <div class="step-number">4</div>
+          <h3>Pre-Training</h3>
+          <p class="muted">This is the most expensive stage. The model learns by predicting next tokens across enormous datasets. During this phase, foundational language understanding emerges.</p>
+        </article>
+        <article class="step">
+          <div class="step-number">5</div>
+          <h3>Fine-Tuning & Alignment</h3>
+          <p class="muted">After pre-training, the model is refined for usability and safety through supervised fine-tuning, reinforcement learning from human feedback, or similar alignment techniques.</p>
+        </article>
+        <article class="step">
+          <div class="step-number">6</div>
+          <h3>Evaluation & Deployment</h3>
+          <p class="muted">The final model is benchmarked for performance, safety, bias, and usability, then deployed through APIs, chat products, enterprise tools, or research platforms.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="flow-wrap">
+        <h2>Training Pipeline Diagram</h2>
+        <svg viewBox="0 0 1200 280" width="100%" role="img" aria-label="Flow diagram of LLM training process from data collection to deployment">
+          <rect x="20" y="20" width="1160" height="240" rx="28" fill="#0f1730" stroke="rgba(255,255,255,0.10)"/>
+          <g font-family="Arial, Helvetica, sans-serif">
+            <rect x="40" y="92" width="150" height="90" rx="18" fill="#78a8ff" opacity="0.95"/>
+            <text x="115" y="125" text-anchor="middle" fill="#07111f" font-size="18" font-weight="700">Data</text>
+            <text x="115" y="148" text-anchor="middle" fill="#07111f" font-size="15">Collection</text>
+
+            <rect x="230" y="92" width="150" height="90" rx="18" fill="#7ce2c3" opacity="0.95"/>
+            <text x="305" y="124" text-anchor="middle" fill="#07111f" font-size="18" font-weight="700">Cleaning</text>
+            <text x="305" y="148" text-anchor="middle" fill="#07111f" font-size="15">Tokenization</text>
+
+            <rect x="420" y="92" width="150" height="90" rx="18" fill="#ffbf69" opacity="0.98"/>
+            <text x="495" y="124" text-anchor="middle" fill="#07111f" font-size="18" font-weight="700">Model</text>
+            <text x="495" y="148" text-anchor="middle" fill="#07111f" font-size="15">Architecture</text>
+
+            <rect x="610" y="92" width="150" height="90" rx="18" fill="#d39eff" opacity="0.98"/>
+            <text x="685" y="124" text-anchor="middle" fill="#07111f" font-size="18" font-weight="700">Pre-</text>
+            <text x="685" y="148" text-anchor="middle" fill="#07111f" font-size="15">Training</text>
+
+            <rect x="800" y="92" width="150" height="90" rx="18" fill="#ff7b7b" opacity="0.95"/>
+            <text x="875" y="124" text-anchor="middle" fill="#07111f" font-size="18" font-weight="700">Fine-Tune</text>
+            <text x="875" y="148" text-anchor="middle" fill="#07111f" font-size="15">Alignment</text>
+
+            <rect x="990" y="92" width="150" height="90" rx="18" fill="#b7c6ff" opacity="0.98"/>
+            <text x="1065" y="124" text-anchor="middle" fill="#07111f" font-size="18" font-weight="700">Evaluate</text>
+            <text x="1065" y="148" text-anchor="middle" fill="#07111f" font-size="15">Deploy</text>
+
+            <g stroke="rgba(255,255,255,0.30)" stroke-width="4" stroke-linecap="round">
+              <line x1="190" y1="137" x2="230" y2="137"/>
+              <line x1="380" y1="137" x2="420" y2="137"/>
+              <line x1="570" y1="137" x2="610" y2="137"/>
+              <line x1="760" y1="137" x2="800" y2="137"/>
+              <line x1="950" y1="137" x2="990" y2="137"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="container" id="resources">
+      <h2>Primary Resource Categories and Cost Drivers</h2>
+      <p class="section-text">The four major cost categories in LLM training are data, compute, energy, and time. Compute is usually the dominant direct cost, but the other categories are also critical because they affect quality, sustainability, and operational feasibility.</p>
+      <div class="grid-4">
+        <article class="resource-card">
+          <div class="icon">📚</div>
+          <h3>Data</h3>
+          <p class="muted">Training requires vast, diverse, and often carefully filtered datasets. Data acquisition may involve licensing, storage, cleaning, moderation, and annotation costs.</p>
+          <div class="kpi">TBs–PBs</div>
+          <div class="muted">Potentially millions of dollars in sourcing, filtering, and curation.</div>
+        </article>
+        <article class="resource-card">
+          <div class="icon">🖥️</div>
+          <h3>Compute</h3>
+          <p class="muted">High-performance GPUs or TPUs are used in large clusters for weeks or months. This is usually the single largest training expense.</p>
+          <div class="kpi">Thousands</div>
+          <div class="muted">Accelerators running in parallel during pre-training.</div>
+        </article>
+        <article class="resource-card">
+          <div class="icon">⚡</div>
+          <h3>Energy</h3>
+          <p class="muted">Data center electricity use is substantial, especially when cooling and redundancy are included. This creates environmental and sustainability concerns.</p>
+          <div class="kpi">High</div>
+          <div class="muted">Energy use increases with scale, runtime, and hardware density.</div>
+        </article>
+        <article class="resource-card">
+          <div class="icon">⏱️</div>
+          <h3>Time</h3>
+          <p class="muted">Training, evaluation, and alignment can take weeks to months. Additional time is needed for iteration, debugging, and safety testing.</p>
+          <div class="kpi">Weeks–Months</div>
+          <div class="muted">Long development cycles influence cost and deployment timing.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="card">
+        <h2>Relative Cost Emphasis</h2>
+        <p class="section-text">The chart below shows a simplified visual comparison of the relative importance of major resource categories in total training cost. These are not exact values, but a communication tool for understanding where large-scale model training becomes expensive.</p>
+        <div style="display:grid; gap:18px;">
+          <div>
+            <b>Compute Infrastructure</b>
+            <div class="chart-bar"><div class="chart-fill" style="width:92%; background: linear-gradient(90deg, var(--accent), #acc8ff);"></div></div>
+          </div>
+          <div>
+            <b>Data Acquisition and Preparation</b>
+            <div class="chart-bar"><div class="chart-fill" style="width:60%; background: linear-gradient(90deg, var(--accent-2), #a8f1db);"></div></div>
+          </div>
+          <div>
+            <b>Energy and Cooling</b>
+            <div class="chart-bar"><div class="chart-fill" style="width:54%; background: linear-gradient(90deg, var(--accent-3), #ffd7a1);"></div></div>
+          </div>
+          <div>
+            <b>Time and Operational Overhead</b>
+            <div class="chart-bar"><div class="chart-fill" style="width:48%; background: linear-gradient(90deg, var(--accent-4), #e1c1ff);"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="models">
+      <h2>Examples of Prominent Generative AI Models</h2>
+      <p class="section-text">Public information about exact training costs is often incomplete, but available reports and technical disclosures suggest that frontier models require extremely large infrastructure investments. The examples below show how model families differ in emphasis, openness, and training intensity.</p>
+      <div class="grid-2">
+        <article class="model-card">
+          <span class="tag" style="background: var(--accent);">OpenAI</span>
+          <h3>GPT-4</h3>
+          <p class="muted">Widely regarded as a frontier-scale LLM with significant training and alignment costs. Public estimates often place training-related infrastructure costs in the tens or even hundreds of millions of dollars, though OpenAI has not publicly disclosed full details.</p>
+          <ul class="clean">
+            <li>Large-scale transformer architecture</li>
+            <li>Heavy compute concentration</li>
+            <li>Strong alignment and deployment effort</li>
+          </ul>
+        </article>
+        <article class="model-card">
+          <span class="tag" style="background: var(--accent-2);">Anthropic</span>
+          <h3>Claude</h3>
+          <p class="muted">Claude emphasizes safety, alignment, and constitutional AI principles. While exact training costs are not public, its development clearly involves extensive compute, evaluation, and model alignment resources.</p>
+          <ul class="clean">
+            <li>Alignment-heavy training process</li>
+            <li>Safety-focused evaluation and tuning</li>
+            <li>Enterprise and assistant use cases</li>
+          </ul>
+        </article>
+        <article class="model-card">
+          <span class="tag" style="background: var(--accent-3);">Google</span>
+          <h3>Gemini</h3>
+          <p class="muted">Gemini is associated with large-scale multimodal capabilities and Google’s extensive compute infrastructure. Its training pipeline likely includes significant cross-modal integration and high-end TPU usage.</p>
+          <ul class="clean">
+            <li>Multimodal architecture emphasis</li>
+            <li>Massive cloud and TPU support</li>
+            <li>Scalable deployment ecosystem</li>
+          </ul>
+        </article>
+        <article class="model-card">
+          <span class="tag" style="background: var(--accent-4);">Meta</span>
+          <h3>LLaMA</h3>
+          <p class="muted">LLaMA is notable for making high-quality model families more accessible to the research community. While still resource-intensive, it is often discussed in terms of efficiency, openness, and research usefulness.</p>
+          <ul class="clean">
+            <li>Open-weight research influence</li>
+            <li>Emphasis on efficient scaling</li>
+            <li>Important for experimentation and fine-tuning</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="grid-2">
+        <div class="image-panel">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Computer chips and hardware representing GPU and TPU compute used for AI training" />
+          <div class="caption">Hardware matters: training LLMs depends on specialized accelerators such as GPUs and TPUs, often deployed at very large scale.</div>
+        </div>
+        <div class="image-panel">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80" alt="Abstract networked globe representing data flows and large-scale model deployment" />
+          <div class="caption">Scale matters: global data collection, distributed training, and multi-stage deployment pipelines make modern LLM development both technically complex and expensive.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="design">
+      <div class="card">
+        <h2>Design Rationale</h2>
+        <p class="muted">This artifact was designed to communicate a complex AI infrastructure topic to varied audiences. The layout uses a step-by-step structure for the training process, resource cards for cost categories, a simplified cost-emphasis chart, and example model comparisons to make the information accessible without oversimplifying it.</p>
+        <ul class="clean">
+          <li><b>Flow diagram:</b> helps viewers understand sequence and training stages.</li>
+          <li><b>Color-coded cards:</b> separate data, compute, energy, and time into memorable categories.</li>
+          <li><b>Model comparisons:</b> connect abstract costs to real, recognizable AI systems.</li>
+          <li><b>Photographic visuals:</b> reinforce the physical infrastructure behind AI training.</li>
+          <li><b>References section:</b> supports academic credibility and portfolio professionalism.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container" id="references">
+      <h2>References</h2>
+      <p class="section-text">These sources informed the explanation of LLM training workflows, model architecture, and resource cost considerations.</p>
+      <div class="grid-2">
+        <div class="ref-card">
+          <h3>Bommasani et al. (2021)</h3>
+          <p><i>On the Opportunities and Risks of Foundation Models</i>. Stanford Center for Research on Foundation Models.</p>
+        </div>
+        <div class="ref-card">
+          <h3>Vaswani et al. (2017)</h3>
+          <p><i>Attention Is All You Need</i>. Advances in Neural Information Processing Systems.</p>
+        </div>
+        <div class="ref-card">
+          <h3>OpenAI (2023)</h3>
+          <p><i>GPT-4 Technical Report</i>. OpenAI.</p>
+        </div>
+        <div class="ref-card">
+          <h3>Google DeepMind</h3>
+          <p><i>Gemini model overviews and product documentation</i>.</p>
+        </div>
+        <div class="ref-card">
+          <h3>Anthropic</h3>
+          <p><i>Claude system documentation and safety materials</i>.</p>
+        </div>
+        <div class="ref-card">
+          <h3>Meta AI</h3>
+          <p><i>LLaMA model papers and research releases</i>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><b>Training Process and Resource Costs of Generative AI LLMs</b></p>
+      <p>Portfolio artifact prepared by Shiyana Jayanesan Shylaja for academic and professional use.</p>
+    </div>
+  </footer>
+</body>
+</html>
